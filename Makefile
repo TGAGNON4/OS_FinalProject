@@ -2,9 +2,9 @@
 CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra
 
-# SDL include and link flags (core SDL2 + TTF + image modules).
+# SDL include and link flags.
 INCLUDE  = -I./include $(shell sdl2-config --cflags)
-LIB      = $(shell sdl2-config --libs) -lSDL2_ttf -lSDL2_image
+LIB      = $(shell sdl2-config --libs) -lSDL2_ttf
 
 # Project layout.
 SRCDIR = src
