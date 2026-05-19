@@ -1,26 +1,29 @@
-CC=g++
-CFLAGS=-Iinclude -std=c++17
-LDFLAGS=-lSDL2 -lSDL2_image -lSDL2_ttf
+CXX      = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra
+INCLUDE  = -I./include $(shell sdl2-config --cflags)
+LIB      = $(shell sdl2-config --libs) -lSDL2_ttf -lSDL2_image
 
-SRC_DIR=src
-OBJ_DIR=obj
-RESRC_DIR=resrc
+SRCDIR = src
+OBJDIR = obj
+BINDIR = bin
 
-SRC=$(wildcard $(SRC_DIR)/*.cpp)
-OBJ=$(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRC))
+OBJS = $(addprefix $(OBJDIR)/, main.o render.o procinfo.o)
+EXEC = $(addprefix $(BINDIR)/, task_manager)
 
-EXECUTABLE=my_task_manager
+# CREATE DIRECTORIES (IF THEY DON'T ALREADY EXIST)
+mkdirs := $(shell mkdir -p $(OBJDIR) $(BINDIR))
 
-all: $(EXECUTABLE)
+# BUILD EVERYTHING
+all: $(EXEC)
 
-$(EXECUTABLE): $(OBJ)
-	$(CC) $(LDFLAGS) -o $@ $^
+$(EXEC): $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LIB)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
-	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+$(OBJDIR)/%.o: $(SRCDIR)/%.cpp
+	$(CXX) $(CXXFLAGS) -c -o $@ $< $(INCLUDE)
 
+# REMOVE OLD FILES
 clean:
-	rm -rf $(OBJ_DIR) $(EXECUTABLE)
+	rm -f $(OBJS) $(EXEC)
 
 .PHONY: all clean
